@@ -1,0 +1,29 @@
+Categories:
+  - Games
+License: Apache-2.0
+AuthorName: Sovereign Edge Inc.
+SourceCode: https://github.com/frenchtoastbig7-ux/shepherds-path
+IssueTracker: https://github.com/frenchtoastbig7-ux/shepherds-path/issues
+WebSite: https://frenchtoastbig7-ux.github.io/shepherds-path-site/
+
+Name: Shepherd's Path
+Summary: "Unofficial offline Cult of the Lamb guide: story, doctrines, tarot, relics"
+Description: |-
+  Shepherd's Path is an unofficial, fan-made companion for Cult of the Lamb, with its free updates and the Woolhaven expansion. The guide is built in and works offline, with no account.
+
+  * The story in play order, land by land and bishop by bishop, with walkthroughs you can follow one objective at a time, and warnings before you lose something for good
+  * A doctrine planner: every commandment and ritual, tier by tier, with the pick you took logged per playthrough
+  * Every follower form and how to get it, plus traits, necklaces, structures, food, farming and fishing
+  * Every tarot card, relic and fleece, with when each one is worth taking; weapons, curses and boss tips
+  * A painted map of the lands, from Darkwood to Woolhaven
+  * Set up a playthrough as a benevolent, ruthless or devout cult and pages show the advice that fits it
+
+  Optional: catch up from your Steam or Xbox achievements, and ask the AI assistant you already use with your playthrough filled in. The app does nothing online unless you use these.
+
+  Not affiliated with, endorsed by or sponsored by Massive Monster or Devolver Digital. Cult of the Lamb is a trademark of its owners. The app contains no game artwork.
+
+AntiFeatures:
+  NonFreeNet:
+    en-US: Optional AI features open Claude, ChatGPT or Gemini, or send your question to Anthropic's Claude API with your own key; optional Steam sync reads steamcommunity.com and optional Xbox sync signs in to Xbox Live. The guide itself works offline.
+
+AutoName: Shepherd's Path
