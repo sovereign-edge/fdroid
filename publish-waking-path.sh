@@ -19,8 +19,8 @@ if [[ ! -f "$REPO_DIR/config.yml" ]]; then
   exit 1
 fi
 
-(cd "$APP_DIR" && ./gradlew :app:testDebugUnitTest :app:assembleRelease -q)
-APK="$APP_DIR/app/build/outputs/apk/release/app-release.apk"
+(cd "$APP_DIR" && ./gradlew :app:testFullDebugUnitTest :app:testPlayDebugUnitTest :app:assembleFullRelease -q)
+APK="$APP_DIR/app/build/outputs/apk/full/release/app-full-release.apk"
 if [[ ! -f "$APK" ]] || ! apksigner verify "$APK" >/dev/null 2>&1; then
   echo "No signed release APK. Add the wakingpath.* signing properties to ~/.gradle/gradle.properties." >&2
   exit 1
