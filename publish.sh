@@ -23,7 +23,7 @@ fi
 if ! grep -q '^repo_url:' "$REPO_DIR/config.yml"; then
   cat >> "$REPO_DIR/config.yml" <<'YAML'
 
-repo_url: https://frenchtoastbig7-ux.github.io/fdroid/repo
+repo_url: https://fdroid.sovereignedgeinc.com/repo
 repo_name: Sovereign Edge
 repo_description: Pocket Agent, a private on-device Claude agent for GrapheneOS, published by Sovereign Edge Inc.
 YAML
@@ -53,6 +53,6 @@ cp "$APK" "$TARGET"
 
 gh release create "v$VERSION_NAME" "$APK#pocket-agent-$VERSION_NAME.apk" \
   --repo "$SOURCE_REPO" --title "Pocket Agent $VERSION_NAME" \
-  --notes "Signed release APK. Also available in the F-Droid repo: https://frenchtoastbig7-ux.github.io/fdroid/repo"
+  --notes "Signed release APK. Also available in the F-Droid repo: https://fdroid.sovereignedgeinc.com/repo"
 
 echo "Published Pocket Agent $VERSION_NAME ($VERSION_CODE)."

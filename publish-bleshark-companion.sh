@@ -43,6 +43,6 @@ cp "$APK" "$TARGET"
 
 gh release create "companion-v$VERSION_NAME" "$APK#bleshark-companion-$VERSION_NAME.apk" \
   --repo "$SOURCE_REPO" --title "BLEShark companion (Android) $VERSION_NAME" \
-  --notes "Signed release APK of the Android phone companion. Also available in the F-Droid repo: https://frenchtoastbig7-ux.github.io/fdroid/repo"
+  --notes "Signed release APK of the Android phone companion. Also available in the F-Droid repo: https://fdroid.sovereignedgeinc.com/repo"
 
 echo "Published BLEShark companion $VERSION_NAME ($VERSION_CODE)."

@@ -43,6 +43,6 @@ cp "$APK" "$TARGET"
 
 gh release create "v$VERSION_NAME" "$APK#pocket-pantry-$VERSION_NAME.apk" \
   --repo "$SOURCE_REPO" --title "Pocket Pantry $VERSION_NAME" \
-  --notes "Signed release APK. Also available in the F-Droid repo: https://frenchtoastbig7-ux.github.io/fdroid/repo"
+  --notes "Signed release APK. Also available in the F-Droid repo: https://fdroid.sovereignedgeinc.com/repo"
 
 echo "Published Pocket Pantry $VERSION_NAME ($VERSION_CODE)."

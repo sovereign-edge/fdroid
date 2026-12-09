@@ -55,7 +55,7 @@ git -C "$APP_DIR" push -q origin "refs/tags/v$VERSION_NAME"
 gh release create "v$VERSION_NAME" "$NAMED" "$NAMED.sha256" --verify-tag \
   --repo "$SOURCE_REPO" --title "Waking Path $VERSION_NAME" \
   --notes-file "${NOTES_FILE:-/dev/stdin}" <<NOTES
-Signed release APK for Android 12 and later. Also in the F-Droid repo: https://frenchtoastbig7-ux.github.io/fdroid/repo
+Signed release APK for Android 12 and later. Also in the F-Droid repo: https://fdroid.sovereignedgeinc.com/repo
 
 The game is new and little has been written about it: the guide comes from a playthrough and public player discussions, and says plainly where something is not known yet.
 

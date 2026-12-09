@@ -56,7 +56,7 @@ git -C "$APP_DIR" push -q origin "refs/tags/v$VERSION_NAME"
 gh release create "v$VERSION_NAME" "$NAMED" "$NAMED.sha256" --verify-tag \
   --repo "$SOURCE_REPO" --title "Getaway Guide $VERSION_NAME" \
   --notes-file "${NOTES_FILE:-/dev/stdin}" <<NOTES
-Signed release APK for Android 12 and later. Also in the F-Droid repo: https://frenchtoastbig7-ux.github.io/fdroid/repo
+Signed release APK for Android 12 and later. Also in the F-Droid repo: https://fdroid.sovereignedgeinc.com/repo
 
 The guide was pieced together from published write-ups and is marked where it could not be cross-checked, so parts may not match your game.
 
