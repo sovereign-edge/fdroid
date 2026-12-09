@@ -1,5 +1,5 @@
-# Shared safety checks for the publish*.sh scripts. Source it after REPO_DIR, APP_DIR, APP_ID and
-# SOURCE_REPO are set; do not run it.
+# Shared safety checks for the publish*.sh scripts. Source it after REPO_DIR, APP_DIR, APP_ID,
+# SOURCE_REPO and AAPT2 are set; do not run it.
 
 die() {
   echo "$*" >&2
@@ -24,11 +24,14 @@ capture_build_commit() {
 
 # An existing tag (local or on origin) has to point at BUILD_COMMIT. Call before anything is published.
 check_release_tag() {
-  local tag=$1 line remote="" local_commit
+  local tag=$1 listing line remote="" local_commit
+  # Captured first, so a failed ls-remote stops the script instead of looking like "no such tag".
+  listing=$(git -C "$APP_DIR" ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}")
   # A peeled line (tag^{}) is the commit of an annotated tag and is listed after the tag object's own line.
   while read -r line; do
-    remote=${line%%[[:space:]]*}
-  done < <(git -C "$APP_DIR" ls-remote origin "refs/tags/$tag" "refs/tags/$tag^{}")
+    [[ -n "$line" ]] && remote=${line%%[[:space:]]*}
+  done <<< "$listing"
+  REMOTE_TAG_COMMIT=$remote
   if [[ -n "$remote" && "$remote" != "$BUILD_COMMIT" ]]; then
     die "Tag $tag on origin points at ${remote:0:12}, but this build is ${BUILD_COMMIT:0:12}. Bump the version, or check out the tagged commit."
   fi
@@ -41,6 +44,8 @@ check_release_tag() {
 push_release_tag() {
   local tag=$1 message=$2
   check_release_tag "$tag"
+  # Already on origin at this commit (checked above): nothing to make or push.
+  [[ -n "$REMOTE_TAG_COMMIT" ]] && return
   if ! git -C "$APP_DIR" rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
     git -C "$APP_DIR" tag -s "$tag" -m "$message" "$BUILD_COMMIT"
   fi
@@ -63,9 +68,16 @@ publish_to_fdroid() {
     if gh release view "$tag" --repo "$SOURCE_REPO" >/dev/null 2>&1; then
       die "versionCode $VERSION_CODE is already published. Bump versionCode/versionName in app/build.gradle.kts."
     fi
+    local published published_name
+    published="$(mktemp -d)/${APP_ID}_${VERSION_CODE}.apk"
+    git -C "$REPO_DIR" show "origin/main:$rel" > "$published"
+    # Same versionCode under another versionName is a forgotten versionCode bump, not an unfinished release.
+    published_name=$("$AAPT2" dump badging "$published" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
+    if [[ "$published_name" != "$VERSION_NAME" ]]; then
+      die "versionCode $VERSION_CODE is already published as $published_name. Bump versionCode in app/build.gradle.kts."
+    fi
     echo "versionCode $VERSION_CODE is already in the F-Droid repo; finishing its GitHub release." >&2
-    APK="$(mktemp -d)/${APP_ID}_${VERSION_CODE}.apk"
-    git -C "$REPO_DIR" show "origin/main:$rel" > "$APK"
+    APK=$published
     return
   fi
 
