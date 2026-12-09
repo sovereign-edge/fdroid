@@ -2,8 +2,8 @@ Categories:
   - Navigation
 License: Apache-2.0
 AuthorName: Sovereign Edge Inc.
-SourceCode: https://github.com/frenchtoastbig7-ux/pocket-concierge
-IssueTracker: https://github.com/frenchtoastbig7-ux/pocket-concierge/issues
+SourceCode: https://github.com/sovereign-edge/pocket-concierge
+IssueTracker: https://github.com/sovereign-edge/pocket-concierge/issues
 
 Name: Pocket Concierge
 Summary: Offline viewer for self-contained HTML travel itineraries, with Claude

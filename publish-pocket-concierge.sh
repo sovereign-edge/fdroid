@@ -6,7 +6,7 @@ set -euo pipefail
 APP_DIR="$HOME/claude/pocket-concierge"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_ID="com.pocketconcierge"
-SOURCE_REPO="frenchtoastbig7-ux/pocket-concierge"
+SOURCE_REPO="sovereign-edge/pocket-concierge"
 
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
