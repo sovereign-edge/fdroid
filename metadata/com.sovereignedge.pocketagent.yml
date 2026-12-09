@@ -2,8 +2,8 @@ Categories:
   - AI Chat
 License: Apache-2.0
 AuthorName: Sovereign Edge Inc.
-SourceCode: https://github.com/frenchtoastbig7-ux/pocket-agent
-IssueTracker: https://github.com/frenchtoastbig7-ux/pocket-agent/issues
+SourceCode: https://github.com/sovereign-edge/pocket-agent
+IssueTracker: https://github.com/sovereign-edge/pocket-agent/issues
 
 Name: Pocket Agent
 Summary: Private on-device Claude agent with memory, skills and automations

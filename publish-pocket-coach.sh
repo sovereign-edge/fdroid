@@ -6,7 +6,7 @@ set -euo pipefail
 APP_DIR="$HOME/claude/pocket-coach"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_ID="com.sovereignedge.pocketcoach"
-SOURCE_REPO="frenchtoastbig7-ux/pocket-coach"
+SOURCE_REPO="sovereign-edge/pocket-coach"
 
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools

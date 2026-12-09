@@ -6,7 +6,7 @@ set -euo pipefail
 APP_DIR="$HOME/claude/pocket-pantry"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_ID="com.sovereignedge.pocketpantry"
-SOURCE_REPO="frenchtoastbig7-ux/pocket-pantry"
+SOURCE_REPO="sovereign-edge/pocket-pantry"
 
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools

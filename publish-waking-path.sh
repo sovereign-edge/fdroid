@@ -6,7 +6,7 @@ set -euo pipefail
 APP_DIR="$HOME/claude/waking-path"
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_ID="com.sovereignedge.wakingpath"
-SOURCE_REPO="frenchtoastbig7-ux/waking-path"
+SOURCE_REPO="sovereign-edge/waking-path"
 
 export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
 export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
