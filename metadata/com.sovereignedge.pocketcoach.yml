@@ -6,7 +6,7 @@ SourceCode: https://github.com/sovereign-edge/pocket-coach
 IssueTracker: https://github.com/sovereign-edge/pocket-coach/issues
 
 Name: Pocket Coach
-Summary: Strength training programs, set logging, 1RM tracking and spreadsheet plan import
+Summary: Strength training programs, set logging, 1RM tracking & spreadsheet plan import
 Description: |-
   Pocket Coach is an open-source strength and conditioning app in the spirit of TrainHeroic: a coach writes a program, the athlete follows it day by day, logs every set and watches their numbers move.
 

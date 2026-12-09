@@ -19,6 +19,10 @@ if [[ ! -f "$REPO_DIR/config.yml" ]]; then
   exit 1
 fi
 
+source "$REPO_DIR/publish-common.sh"
+require_repo_on_main
+capture_build_commit
+
 # Public repo identity (appended once; the signing secrets `fdroid init` wrote are left untouched and never printed).
 if ! grep -q '^repo_url:' "$REPO_DIR/config.yml"; then
   cat >> "$REPO_DIR/config.yml" <<'YAML'
@@ -38,20 +42,14 @@ fi
 
 VERSION_NAME=$("$AAPT2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
 VERSION_CODE=$("$AAPT2" dump badging "$APK" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")
-TARGET="$REPO_DIR/repo/${APP_ID}_${VERSION_CODE}.apk"
+TAG="v$VERSION_NAME"
 
-if [[ -f "$TARGET" ]]; then
-  echo "versionCode $VERSION_CODE is already published. Bump versionCode/versionName in app/build.gradle.kts." >&2
-  exit 1
-fi
+check_release_tag "$TAG"
+publish_to_fdroid "$TAG" "Pocket Agent $VERSION_NAME ($VERSION_CODE)"
 
-mkdir -p "$REPO_DIR/repo"
-cp "$APK" "$TARGET"
-(cd "$REPO_DIR" && fdroid update)
+push_release_tag "$TAG" "Pocket Agent $VERSION_NAME"
 
-(cd "$REPO_DIR" && git add -A && git commit -q -m "Pocket Agent $VERSION_NAME ($VERSION_CODE)" && git push -q origin main)
-
-gh release create "v$VERSION_NAME" "$APK#pocket-agent-$VERSION_NAME.apk" \
+gh release create "$TAG" "$APK#pocket-agent-$VERSION_NAME.apk" --verify-tag \
   --repo "$SOURCE_REPO" --title "Pocket Agent $VERSION_NAME" \
   --notes "Signed release APK. Also available in the F-Droid repo: https://fdroid.sovereignedgeinc.com/repo"
 
