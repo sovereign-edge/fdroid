@@ -1,0 +1,29 @@
+Categories:
+  - Security
+License: MIT
+AuthorName: Sovereign Edge Inc.
+SourceCode: https://github.com/sovereign-edge/unlist
+IssueTracker: https://github.com/sovereign-edge/unlist/issues
+
+Name: unlist
+Summary: "Phone companion for unlist, the personal data removal tool"
+Description: |-
+  unlist finds where your personal data is exposed (people-search sites, data
+  brokers, breaches, old accounts) and works to get it removed. It runs on your
+  own computer. This companion puts it on your phone.
+
+  * Exposure score and what needs you: listings and accounts to review,
+    requests to approve, overdue requests, listings that came back, breaches
+  * The full unlist dashboard, in a view locked to your own computer
+  * Alerts when something needs you, checked now and then with no Google
+    services and no push server
+
+  It talks only to your own copy of unlist, over your Tailscale network, after
+  a one-time pairing code. The phone keeps only a device token, encrypted in
+  the Android Keystore; your data stays on your computer. Settings and pairing
+  new devices stay on the computer.
+
+  An Edge Labs product. Requires unlist on your computer with remote access
+  turned on, and Tailscale on the phone.
+
+AutoName: unlist
